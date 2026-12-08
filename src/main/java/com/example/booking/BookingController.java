@@ -1,0 +1,32 @@
+package com.example.booking;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+
+
+
+@RestController 
+@RequestMapping("/bookings")
+public class BookingController {
+    public final List<Booking> bookings=new ArrayList<>();
+    private int nextId=1;
+
+    @GetMapping
+    public List<Booking> all(){
+        return bookings;
+    }
+    @PostMapping
+    public Booking create(@RequestBody Booking b) {
+        b.setId(nextId++);
+        bookings.add(b);
+        return b;
+    }   
+}
