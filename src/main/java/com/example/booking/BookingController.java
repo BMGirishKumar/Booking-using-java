@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 @RestController
 @RequestMapping("/bookings")
@@ -45,4 +47,12 @@ public class BookingController {
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found"));
         repo.delete(b);
     }   
+    @PutMapping("/{id}")
+    public Booking update(@PathVariable int id, @RequestBody Booking updated) {
+        Booking existing = repo.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found"));
+        existing.setCustomer(updated.getCustomer());
+        existing.setAmount(updated.getAmount());
+        return repo.save(existing);
+    }
 }
